@@ -42,7 +42,7 @@ export default function FeaturesPage() {
                   <Typography gutterBottom variant="h5" component="h3">
                     {feature.title}
                   </Typography>
-                  <Typography variant="body1" color="text.secondary">
+                  <Typography variant="body1" color="text.secondaf ry">
                     {feature.description}
                   </Typography>
                 </CardContent>
