@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
@@ -36,6 +38,19 @@ const StyledBox = styled('div')(({ theme }) => ({
 }));
 
 export default function Hero() {
+  const [url, setUrl] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async () => {
+    if (!url.trim()) {
+      alert("⚠️ Please provide site URL!");
+      return;
+    }
+
+    // later this will call backend, for now just navigate
+    navigate('/results', { state: { url } });
+  };
+
   return (
     <Box
       id="hero"
@@ -94,8 +109,8 @@ export default function Hero() {
               color: 'text.secondary',
               width: { sm: '100%', md: '80%' },
             }}
-          >Enter your domain name or IP address to see upcoming traffic...
-         
+          >
+            Enter your domain name or IP address to see upcoming traffic...
           </Typography>
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
@@ -103,29 +118,25 @@ export default function Hero() {
             useFlexGap
             sx={{ pt: 2, width: { xs: '100%', sm: '350px' } }}
           >
-            <InputLabel htmlFor="email-hero" sx={visuallyHidden}>
-              Email
+            <InputLabel htmlFor="url-input" sx={visuallyHidden}>
+              URL
             </InputLabel>
             <TextField
-              id="email-hero"
+              id="url-input"
               hiddenLabel
               size="small"
               variant="outlined"
-              aria-label="Enter your email address"
-              placeholder="0.0.0.0 / wwww.example.com"
+              placeholder="0.0.0.0 / www.example.com"
               fullWidth
-              slotProps={{
-                htmlInput: {
-                  autoComplete: 'off',
-                  'aria-label': 'Enter your email address',
-                },
-              }}
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
             />
             <Button
               variant="contained"
               color="primary"
               size="small"
               sx={{ minWidth: 'fit-content' }}
+              onClick={handleSubmit}
             >
               Start now
             </Button>

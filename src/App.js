@@ -11,15 +11,13 @@ import HighlightsPage from './marketing-page/components/HighlightsPage';
 import PricingPage from './marketing-page/components/PricingPage';
 import FAQPage from './marketing-page/components/FAQPage';
 import BlogPage from './marketing-page/components/BlogPage';
+import Analysis from './outputs/outputs';
 
 function App() {
   return (
     <Router>
       <Routes>
-        {/* Default route (homepage) */}
         <Route path="/" element={<Layout><MarketingPage /></Layout>} />
-
-        {/* Other routes */}
         <Route path="/features" element={<Layout><FeaturesPage /></Layout>} />
         <Route path="/signin" element={<Layout><SignIn /></Layout>} />
         <Route path="/signup" element={<Layout><SignUp /></Layout>} />
@@ -29,6 +27,7 @@ function App() {
         <Route path="/pricing" element={<Layout><PricingPage /></Layout>} />
         <Route path="/faq" element={<Layout><FAQPage /></Layout>} />
         <Route path="/blog" element={<Layout><BlogPage /></Layout>} />
+        <Route path="/outputs" element={<Analysis />} />  {/* ✅ route updated */}
       </Routes>
     </Router>
   );
